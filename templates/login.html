@@ -1,0 +1,42 @@
+<!--#1. This line of code tells the templating engine (Jinja) to use "base.html" as the template for this page.-->
+{% extends "base.html" %}
+
+{% from 'bootstrap5/form.html' import render_form %}
+<!--#2. This block inserts a custom title into the header of the template.-->
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+	<h1 class="mb-4">Login</h1>
+	{{ render_form(form)}}
+
+<!--	The line above is equivalent to all the code below (except the side by side formatting) -->
+
+<!--	<form method="POST" action="{{ url_for('login') }}">-->
+<!--		{{ form.hidden_tag() }}-->
+
+<!--		<div class="row g-3 align-items-end">-->
+<!--			<div class="col-md-5">-->
+<!--				{{ form.email.label(class="form-label") }}-->
+<!--				{{ form.email(size=30, class="form-control") }}-->
+<!--				{% for err in form.email.errors:%}-->
+<!--				<span style="color:red">{{ err }}</span>-->
+<!--				{% endfor %}-->
+<!--			</div>-->
+
+<!--			<div class="col-md-5">-->
+<!--				{{ form.password.label(class="form-label") }}-->
+<!--				{{ form.password(size=30, class="form-control") }}-->
+<!--				{% for err in form.password.errors:%}-->
+<!--				<span style="color:red">{{ err }}</span>-->
+<!--				{% endfor %}-->
+<!--			</div>-->
+
+<!--			<div class="col-md-2">-->
+<!--				{{ form.submit(class="btn btn-primary w-100") }}-->
+<!--			</div>-->
+<!--		</div>-->
+<!--	</form>-->
+</div>
+
+{% endblock %}

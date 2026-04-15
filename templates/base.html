@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+      <!--  This works because i installed bootstrap-flask via the shell. this picks the link automatically    -->
+      {% block styles %}
+            {{ bootstrap.load_css() }}
+      {% endblock %}
+
+      <style>
+          {% block styling %}{% endblock %}
+      </style>
+
+    <title>{% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    {% block content %}{% endblock %}
+  </body>
+</html>
